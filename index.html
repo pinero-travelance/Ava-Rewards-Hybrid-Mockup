@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travelance Rewards — Mockup</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-logo" id="headerLogo">
+      <span id="logoContent"><span class="logo-fallback" id="logoFallback">TRAVELANCE</span></span>
+    </div>
+    <div class="header-right">
+      <!-- Estado invitado (sin sesión) -->
+      <div class="header-state" id="headerGuest">
+        <nav class="header-nav">
+          <a href="#" onclick="showView('consultas'); return false;">Preguntas frecuentes</a>
+        </nav>
+        <button class="btn-access" onclick="openLogin()">Acceder</button>
+      </div>
+      <!-- Estado logueado (tras simular login) -->
+      <div class="header-state" id="headerLogged" style="display:none;">
+        <nav class="header-nav">
+          <a href="#" onclick="showView('home'); return false;">Inicio</a>
+          <a href="#" onclick="showView('rewards'); return false;">Recompensas</a>
+          <a href="#" onclick="showView('reservations'); return false;">Reservas</a>
+          <a href="#" onclick="showView('consultas'); return false;">Preguntas frecuentes</a>
+        </nav>
+        <span class="header-divider"></span>
+        <div class="user-chip" onclick="toggleUserMenu()">
+          <span class="user-avatar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path
+                d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3.3 0-9.8 1.6-9.8 4.9v2.5h19.6v-2.5c0-3.3-6.5-4.9-9.8-4.9z" />
+            </svg>
+          </span>
+          <div class="user-chip-text">
+            <span class="user-chip-name">Elena Rivilla <i class="pi pi-chevron-down chevron"></i></span>
+            <span class="user-chip-sub">AGENCIAS PENDIENTE...</span>
+          </div>
+          <div class="user-menu" id="userMenu">
+            <a href="#" onclick="event.stopPropagation(); showView('profile'); return false;"><i class="pi pi-user"></i>
+              Ver mi perfil</a>
+            <a href="#" onclick="event.stopPropagation(); simulateLogout(); return false;"><i
+                class="pi pi-sign-out"></i> Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= LOGIN (pantalla completa, simulado) ================= -->
+  <div class="c-login" id="loginScreen">
+    <div class="c-login__back-media" id="loginBg"></div>
+    <div class="c-login__box">
+      <button class="login-close" onclick="closeLogin()">✕</button>
+      <div class="ma-login-head">
+        <span id="loginLogoContent"><span class="login-logo-fallback">TRAVELANCE</span></span>
+      </div>
+
+      <div class="register-section">
+        <h2>¿Eres un usuario nuevo?</h2>
+        <p>
+          Accede a todas las funcionalidades de <span class="brand-name">Travelance</span> Rewards
+          <span class="info-icon"
+            title="Al registrarte, debes utilizar tus datos personales como el correo y el teléfono.">i</span>
+        </p>
+        <button type="button" class="btn-register" onclick="openSignup()">Crea tu cuenta</button>
+      </div>
+
+      <div class="separator">
+        <hr class="line"><span class="text">O</span>
+        <hr class="line">
+      </div>
+
+      <div class="register-section">
+        <h2>Inicia sesión</h2>
+        <form id="loginForm" novalidate onsubmit="return handleLoginSubmit(event)">
+          <div class="ma-field">
+            <label for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" type="email" placeholder="tucorreo@ejemplo.com">
+          </div>
+          <div class="ma-field">
+            <label for="loginPassword">Contraseña</label>
+            <input id="loginPassword" type="password" placeholder="••••••••">
+          </div>
+          <button type="button" class="ma-submit-form" id="loginSubmitBtn" onclick="handleLoginSubmit(event)">Iniciar
+            sesión</button>
+          <div class="forgot-password">
+            <a onclick="fakeToast('Te enviaríamos un correo para restablecer tu contraseña')">¿Has olvidado tu
+              contraseña?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SIGN UP (pantalla completa, solo visual) ================= -->
+  <div class="c-login" id="signupScreen">
+    <div class="c-login__back-media" id="signupBg"></div>
+    <div class="c-login__box c-login__box--wide" id="signupBoxWrap">
+      <button class="login-close" onclick="closeSignup()">✕</button>
+
+      <div id="signupFormView">
+        <div class="ma-login-head">
+          <span id="signupLogoContent"><span class="login-logo-fallback">TRAVELANCE</span></span>
+        </div>
+
+        <div class="register-section">
+          <h2>Crea tu cuenta</h2>
+          <p>Únete a <span class="brand-name h-txt">Travelance</span><span class="h-txt"> Rewards</span>, el programa de
+            fidelización para agentes de viajes.
+            Regístrate, acumula <span class="h-txt">Travels</span> y canjéalos por tarjetas regalo de Amazon.
+            ¡Inscríbete ahora!</p>
+
+          <form id="signupForm" novalidate onsubmit="return handleSignupSubmit(event)">
+            <div class="c-inputs">
+              <div class="ma-field full-width"><label class="sr-only">Nombre</label><input type="text"
+                  placeholder="Nombre"></div>
+              <div class="ma-field full-width"><label class="sr-only">Primer apellido</label><input type="text"
+                  placeholder="Primer apellido"></div>
+              <div class="ma-field full-width"><label class="sr-only">Segundo apellido</label><input type="text"
+                  placeholder="Segundo apellido"></div>
+            </div>
+
+            <div class="c-inputs">
+              <div class="ma-field full-width"><label class="sr-only">Correo electrónico personal</label><input
+                  type="email" placeholder="Correo electrónico personal"></div>
+              <div class="ma-field full-width"><label class="sr-only">Teléfono móvil personal</label><input type="tel"
+                  placeholder="Teléfono móvil personal"></div>
+              <div class="ma-field full-width">
+                <label class="sr-only">Contraseña</label>
+                <div class="input-with-icon">
+                  <input type="password" placeholder="Contraseña">
+                  <span class="tooltip-wrapper">
+                    <span class="info-icon">i
+                      <span class="tooltip-content">
+                        <p>Debe cumplir con los siguientes requisitos:</p>
+                        <ul>
+                          <li>Al menos una letra mayúscula.</li>
+                          <li>Al menos una letra minúscula.</li>
+                          <li>Al menos un número.</li>
+                          <li>No puede estar vacía.</li>
+                        </ul>
+                      </span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-inputs">
+              <div class="ma-field full-width"><label class="sr-only">Confirmar contraseña</label><input type="password"
+                  placeholder="Confirmar contraseña"></div>
+              <div class="ma-field full-width">
+                <label class="sr-only">Selecciona país</label>
+                <select>
+                  <option disabled selected value="">Selecciona país</option>
+                  <option>España</option>
+                  <option>Portugal</option>
+                  <option>Francia</option>
+                  <option>Italia</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <h4 class="agency-text">Selecciona tu agencia *</h4>
+            <div class="ma-field">
+              <input type="text" placeholder="Escribe el nombre, la dirección o el CIF de tu agencia">
+            </div>
+            <p class="agency-form-hint">¿Tu agencia no se encuentra en el listado? <span class="agency-link"
+                onclick="openAgencyDialog()">da de alta tu agencia aquí</span></p>
+
+            <h2>Datos Fiscales</h2>
+            <p>Para gestionar correctamente las obligaciones fiscales asociadas a tus recompensas, necesitamos:</p>
+            <div class="c-inputs fiscal-data-inputs">
+              <div class="ma-field full-width"><label class="sr-only">Fecha de nacimiento</label><input type="date"
+                  placeholder="Fecha de nacimiento"></div>
+              <div class="ma-field full-width"><label class="sr-only">DNI/NIF</label><input type="text"
+                  placeholder="DNI/NIF"></div>
+              <div class="ma-field full-width">
+                <label class="sr-only">Provincia de residencia</label>
+                <select>
+                  <option disabled selected value="">Provincia de residencia</option>
+                  <option>Madrid</option>
+                  <option>Barcelona</option>
+                  <option>Islas Baleares</option>
+                  <option>Valencia</option>
+                  <option>Otra</option>
+                </select>
+              </div>
+            </div>
+            <p class="fiscal-data-text">Estos datos se utilizarán exclusivamente para la gestión de las obligaciones
+              fiscales derivadas de tus recompensas.</p>
+
+            <div class="c-check-conditions">
+              <p class="ma-footer-text">
+                Antes de registrarte en el Programa, debe leer la <strong>Información básica sobre protección de
+                  datos</strong> que se encuentra más abajo. Todos los campos marcados son obligatorios para tramitar su
+                alta. Al pulsar el botón de "Crear cuenta", manifiesta haber leído esta información.
+              </p>
+              <p class="ma-footer-text">
+                <input type="checkbox" class="terms-checkbox" id="signupTerms">
+                <label for="signupTerms">Acepto las <a href="#" target="_blank">Condiciones Generales del Programa de
+                    fidelización para agentes de <span class="brand-name">TRAVELANCE</span></a>.</label>
+              </p>
+              <p class="ma-footer-text text-foot">
+                <b>Información básica sobre privacidad:</b> El responsable del tratamiento de sus datos personales es -
+                Stravel Partners S.L.U. Trataremos sus datos para gestionar el programa de fidelización al que se da de
+                alta. Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos como se explica
+                en nuestra política de privacidad aplicable al programa de fidelización para agentes. <a href="#"
+                  target="_blank"><b>Ver política de privacidad <span class="brand-name">Travelance</span></b></a>
+              </p>
+              <p class="ma-footer-text">
+                <input type="checkbox" class="terms-checkbox" id="signupMarketing">
+                <label for="signupMarketing">Deseo recibir comunicaciones comerciales de <span
+                    class="brand-name">TRAVELANCE</span> (STRAVEL PARTNERS, S.L.U.).</label>
+              </p>
+            </div>
+
+            <button type="button" class="btn-register" id="signupSubmitBtn" onclick="handleSignupSubmit(event)">Crear
+              cuenta</button>
+          </form>
+        </div>
+
+        <div class="signup-footer-link">
+          <p class="txt-login">¿Ya tienes cuenta? <a onclick="closeSignup(); openLogin();">Inicia sesión</a></p>
+        </div>
+      </div>
+
+      <!-- Banner de éxito (solo visual) -->
+      <div id="signupSuccessView" class="success-banner-inline" style="display:none;">
+        <span class="check-icon">✔</span>
+        <p class="success-message">¡Tu cuenta se ha registrado correctamente!</p>
+        <p class="success-subtext">Hemos enviado un correo electrónico de confirmación a la dirección que
+          proporcionaste. Para activar tu cuenta, sigue estos pasos:</p>
+        <ul class="confirmation-steps">
+          <li>Abre tu bandeja de entrada y busca nuestro correo de confirmación.</li>
+          <li>Si no lo encuentras, revisa tu carpeta de spam o correo no deseado.</li>
+          <li>Haz clic en el enlace de confirmación dentro del correo para activar tu cuenta.</li>
+        </ul>
+        <button class="button-steps" onclick="closeSignup(); openLogin();">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ALTA DE AGENCIA (diálogo simple, solo visual) ================= -->
+  <div class="agency-dialog-overlay" id="agencyDialogOverlay">
+    <div class="agency-dialog-box">
+      <button class="login-close" onclick="closeAgencyDialog()">✕</button>
+      <div id="agencyFormView">
+        <div class="dialog-header-content">
+          <span id="agencyLogoContent"><span class="login-logo-fallback"
+              style="font-size:1.1rem;">TRAVELANCE</span></span>
+          <span class="dialog-header-title">Alta de agencia <span class="brand-name">Travelance</span> Rewards</span>
+        </div>
+        <p class="dialog-intro">Si tu agencia no aparece, completa este formulario y la daremos de alta. Te avisaremos
+          por email cuando todo esté listo.</p>
+        <form id="agencyForm" novalidate onsubmit="return handleAgencySubmit(event)">
+          <h4 class="section-title">Indica el correo donde quieres que se te notifique</h4>
+          <div class="ma-field full-width-container"><label class="sr-only">Correo electrónico</label><input
+              type="email" placeholder="Correo electrónico"></div>
+
+          <h4 class="section-title">Datos de la agencia</h4>
+          <div class="ma-field full-width-container"><label class="sr-only">Nombre de la agencia</label><input
+              type="text" placeholder="Nombre de la agencia"></div>
+          <div class="ma-field full-width-container"><label class="sr-only">Nombre Sociedad</label><input type="text"
+              placeholder="Nombre Sociedad"></div>
+          <div class="ma-field full-width-container"><label class="sr-only">NIF</label><input type="text"
+              placeholder="NIF"></div>
+          <div class="ma-field full-width-container"><label class="sr-only">Dirección completa</label><input type="text"
+              placeholder="Dirección completa"></div>
+          <div class="ma-field full-width-container"><label class="sr-only">Email agencia</label><input type="email"
+              placeholder="Email agencia"></div>
+          <div class="ma-field full-width-container"><label class="sr-only">Grupo</label><input type="text"
+              placeholder="Grupo"></div>
+
+          <h4 class="section-title">Consentimientos</h4>
+          <p class="ma-footer-text">
+            <input type="checkbox" class="terms-checkbox" id="agencyTerms">
+            <label for="agencyTerms">Acepto las <a href="#" target="_blank">Condiciones Generales del Programa de
+                fidelización para agentes de <span class="brand-name">TRAVELANCE</span></a>. *</label>
+          </p>
+          <p class="ma-footer-text text-foot">
+            <b>Información básica sobre privacidad:</b> El responsable del tratamiento de sus datos personales es -
+            Stravel Partners S.L.U.
+            <a href="#" target="_blank"><b>Ver política de privacidad <span class="brand-name">Travelance</span></b></a>
+          </p>
+
+          <div class="dialog-actions">
+            <button type="button" class="btn-register btn-secondary" onclick="closeAgencyDialog()">Cancelar</button>
+            <button type="button" class="btn-register" onclick="handleAgencySubmit(event)">Enviar solicitud</button>
+          </div>
+        </form>
+      </div>
+      <div id="agencySuccessView" class="success-banner-inline" style="display:none;">
+        <span class="check-icon">✔</span>
+        <p class="success-message">¡Solicitud de agencia enviada correctamente!</p>
+        <p class="success-subtext">Hemos recibido tu solicitud de alta de agencia. Nuestro equipo la revisará y te
+          notificaremos por correo electrónico cuando esté lista.</p>
+        <ul class="confirmation-steps">
+          <li>Recibirás una confirmación en la dirección de correo que proporcionaste.</li>
+          <li>El proceso de validación puede tardar entre 24-48 horas hábiles.</li>
+          <li>Una vez aprobada, podrás completar tu registro seleccionando tu agencia en el listado.</li>
+        </ul>
+        <button class="button-steps" onclick="closeAgencyDialog()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinner de envío (solo visual) -->
+  <div class="submit-spinner-overlay" id="submitSpinner">
+    <div class="overlay-spinner"></div>
+  </div>
+
+  <!-- ================= CONTENIDO HOME ================= -->
+  <div id="homeView">
+    <section class="column1">
+      <div class="banner-container">
+        <div class="banner slide1 active" id="bannerSlide1">Banner promocional 1</div>
+        <div class="banner slide2">Banner promocional 2</div>
+        <div class="banner slide3">Banner promocional 3</div>
+        <button class="control prev" onclick="prevBanner()"><span>‹</span></button>
+        <button class="control next" onclick="nextBanner()"><span>›</span></button>
+        <div class="indicators" id="indicators">
+          <span class="indicator selected" onclick="selectBanner(0)"></span>
+          <span class="indicator" onclick="selectBanner(1)"></span>
+          <span class="indicator" onclick="selectBanner(2)"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="recompensas" aria-labelledby="catalog-title">
+      <div class="body-generic">
+        <p class="how-eyebrow">Tus Travels, tus planes</p>
+        <h2 class="how-title" id="catalog-title">Elige una recompensa que vaya contigo</h2>
+        <p class="catalog-lead">
+          Tus <span class="highlighted-red">Travels</span> pueden convertirse en una <span class="highlighted">tarjeta
+            Amazon</span> para encontrar lo que buscas entre millones de productos o en tarjetas regalo para disfrutar
+          en <span class="highlighted">más de 50 establecimientos</span>, tanto online como físicos. <span
+            class="highlighted">Tú decides dónde canjear tus Travels.</span>
+        </p>
+
+        <div class="catalog-filters" role="group" aria-label="Filtrar recompensas por categoría" id="catalogFilters">
+        </div>
+
+        <p class="sr-only" aria-live="polite" id="catalogSrStatus"></p>
+
+        <ul class="catalog-grid" id="catalogGrid"></ul>
+      </div>
+    </section>
+
+    <section class="how" id="como-funciona" aria-labelledby="how-title">
+      <div class="body-generic">
+        <p class="how-eyebrow">De tu reserva a tu recompensa</p>
+        <h2 class="how-title" id="how-title">Así de fácil es empezar a disfrutar del programa</h2>
+
+        <ol class="how-steps how-steps--4">
+          <li class="how-step">
+            <span class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M19 8v6M22 11h-6" />
+              </svg>
+            </span>
+            <p class="how-label">01 · Regístrate</p>
+            <p class="how-step-text"><span class="highlighted">Crea tu cuenta</span> de <span
+                class="brand-name">Travelance</span> Rewards de forma gratuita como agente de viajes.</p>
+          </li>
+          <li class="how-step">
+            <span class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </span>
+            <p class="how-label">02 · Reserva</p>
+            <p class="how-step-text">Sigue haciendo tus <span class="highlighted">reservas</span> con los <span
+                class="highlighted">partners de <span class="brand-name">Travelance</span></span> de la manera habitual.
+            </p>
+          </li>
+          <li class="how-step">
+            <span class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+              </svg>
+            </span>
+            <p class="how-label">03 · Registra y acumula</p>
+            <p class="how-step-text"><span class="highlighted">Selecciona el partner</span>, introduce el <span
+                class="highlighted">localizador de tu reserva</span> y nosotros nos encargamos del resto.</p>
+          </li>
+          <li class="how-step how-step--last">
+            <span class="how-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                <path d="M20 3v4" />
+                <path d="M22 5h-4" />
+                <path d="M4 17v2" />
+                <path d="M5 18H3" />
+              </svg>
+            </span>
+            <p class="how-label">04 · Elige y canjea</p>
+            <p class="how-step-text">Cuando alcances 1.000 Travels, podrás canjearlos por <span class="highlighted">la
+                recompensa que prefieras</span>.</p>
+          </li>
+        </ol>
+
+        <div class="how-steps-info">
+          <p class="how-step-highlight">1.000 Travels = 10 € de recompensa</p>
+          <p class="how-step-highlight">Por cada 100 € de reserva → 25 Travels</p>
+          <div class="how-actions">
+            <a class="btn-outline" href="#" target="_blank">Ver condiciones</a>
+            <a class="btn-outline" href="#" onclick="showView('consultas'); return false;">Preguntas frecuentes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <div class="body-generic">
+        <p class="benefits-eyebrow">Un programa pensado para ti</p>
+        <h2 class="benefits-title" id="benefits-title">¿Por qué unirte?</h2>
+
+        <ul class="benefit-grid">
+          <li class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M19 8v6M22 11h-6" />
+              </svg>
+            </span>
+            <div class="benefit-body">
+              <h3 class="benefit-title">Para cualquier agente</h3>
+              <p class="benefit-text"><span class="brand-name">Travelance</span> Rewards es para ti, <span
+                  class="highlighted">trabajes en la agencia que trabajes</span>. Regístrate gratis y empieza a acumular
+                <span class="highlighted-red">Travels</span>.</p>
+            </div>
+          </li>
+          <li class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+              </svg>
+            </span>
+            <div class="benefit-body">
+              <h3 class="benefit-title">Las recompensas son tuyas</h3>
+              <p class="benefit-text">Tu trabajo tiene premio. Cada reserva elegible <span class="highlighted-red">suma
+                  Travels</span> y te acerca a tu próxima recompensa.</p>
+            </div>
+          </li>
+          <li class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+              </svg>
+            </span>
+            <div class="benefit-body">
+              <h3 class="benefit-title">Más libertad para elegir</h3>
+              <p class="benefit-text">Disfruta de tus Travels como prefieras: elige entre <span
+                  class="highlighted">Amazon o más de 60 marcas,</span> online y en establecimientos físicos.</p>
+            </div>
+          </li>
+          <li class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                <path d="M20 3v4" />
+                <path d="M22 5h-4" />
+                <path d="M4 17v2" />
+                <path d="M5 18H3" />
+              </svg>
+            </span>
+            <div class="benefit-body">
+              <h3 class="benefit-title">Fácil y siempre contigo</h3>
+              <p class="benefit-text">Consulta tu saldo y movimientos cuando quieras. Y <span class="highlighted">si
+                  necesitas ayuda, estamos aquí para ti.</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <main class="main-container">
+      <section class="body-generic c-contact-form">
+        <div class="c-text-contact">
+          <h4 class="contact-eyebrow">ESPERAMOS TU MENSAJE</h4>
+          <h3 class="title-contact">Nos encanta estar en contacto</h3>
+          <p>Completa nuestro formulario con toda la información necesaria. Una vez recibido, nuestro equipo revisará
+            cuidadosamente tus detalles y nos pondremos en contacto contigo en el menor tiempo posible. <span>¡Te
+              esperamos!</span></p>
+        </div>
+        <form class="contact-form"
+          onsubmit="event.preventDefault(); fakeToast('Formulario enviado correctamente (mock)')">
+          <input type="text" class="input-contact" placeholder="Nombre y apellidos *">
+          <input type="email" class="input-contact" placeholder="Correo electrónico *">
+          <input type="text" class="input-contact" placeholder="Teléfono">
+          <textarea cols="30" rows="6" placeholder="Comentario *"
+            style="width:100%;border-radius:5px;border:1px solid rgba(36,36,36,0.35);padding:16px 20px;margin-bottom:3%;font-family:'Inter',sans-serif;"></textarea>
+          <div class="accept-check">
+            <h3 class="terms">Términos y condiciones</h3>
+            <div class="terms-container">
+              <input type="checkbox" id="acceptPolicies">
+              <label for="acceptPolicies">He leído y acepto la <a class="link-color" href="#">Política de
+                  Privacidad</a></label>
+            </div>
+          </div>
+          <button type="button" class="btn-send"
+            onclick="fakeToast('Formulario enviado correctamente (mock)')">Enviar</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+  <!-- ============ /CONTENIDO HOME ============ -->
+
+  <!-- ================= VISTA REWARDS ================= -->
+  <div id="rewardsView" style="display:none;">
+    <main class="c-rewards-list">
+      <h1 class="title-club">Recompensas</h1>
+
+      <div class="balance-container">
+        <p class="txt-balance"><span>Saldo disponible:</span> <span id="agentPointsDisplay">1.500</span></p>
+        <p class="txt-balance"><span>Mínimo para canjear:</span> 1.000 Travels = 10 €</p>
+      </div>
+
+      <div class="pricing-container">
+        <div class="pricing-card">
+          <div class="pricing-card__media">
+            <img src="https://cdn.rewards.lastcalltour.com/production/74115eb3-eadc-4056-8659-92a885f63945.png"
+              alt="Tarjeta Amazon">
+          </div>
+          <h2 class="pricing-title">Tarjeta amazon</h2>
+          <div class="c-info-section">
+            <p>Canjea tus Travels por una tarjeta regalo de Amazon y elige entre miles de productos.</p>
+          </div>
+          <div class="c-btn">
+            <button class="btn-add" onclick="openRewardModal()">Canjear recompensa</button>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__media">
+            <video loop autoplay muted playsinline
+              src="https://cdn.rewards.lastcalltour.com/production/83d474bb-287b-46d8-b0b8-dc08e79e709e.mp4"></video>
+          </div>
+          <h2 class="pricing-title">Tarjeta regalo</h2>
+          <div class="c-info-section">
+            <p>Canjea tus Travels por una tarjeta regalo y elige entre más de 50 comercios.</p>
+          </div>
+          <div class="pricing-card__links">
+            <a class="info-link-discreet"
+              href="https://cdn.rewards.lastcalltour.com/production/e69fc931-5ce8-4ba5-856f-548ebcb0ec00.pdf"
+              target="_blank" rel="noopener noreferrer"><i class="pi pi-info-circle"></i> Consulta guía de uso</a>
+            <a class="info-link-discreet"
+              href="https://cdn.rewards.lastcalltour.com/production/f55d15ea-0fa1-4180-b401-7d87e59bd7a9.pdf"
+              target="_blank" rel="noopener noreferrer"><i class="pi pi-info-circle"></i> Consulta comercios</a>
+          </div>
+          <div class="c-btn">
+            <button class="btn-add" onclick="openRewardModal()">Canjear recompensa</button>
+          </div>
+        </div>
+
+        <div class="c-list-rewards">
+          <div class="table-container">
+            <div class="b-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tipo de recompensa</th>
+                    <th>Solicitud</th>
+                    <th>Estado</th>
+                    <th>Travels canjeados</th>
+                  </tr>
+                </thead>
+                <tbody id="rewardsTableBody">
+                  <tr>
+                    <td data-label="Tipo de recompensa">Tarjeta amazon</td>
+                    <td data-label="Solicitud">02/06/2026</td>
+                    <td data-label="Estado"><span class="validated-tag">Validado</span></td>
+                    <td data-label="Travels canjeados">1.000,00</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tipo de recompensa">Tarjeta amazon</td>
+                    <td data-label="Solicitud">15/03/2026</td>
+                    <td data-label="Estado"><span class="in-progress-tag">En proceso</span></td>
+                    <td data-label="Travels canjeados">500,00</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tipo de recompensa">Tarjeta regalo</td>
+                    <td data-label="Solicitud">28/01/2026</td>
+                    <td data-label="Estado"><span class="validated-tag">Validado</span></td>
+                    <td data-label="Travels canjeados">1.200,00</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tipo de recompensa">Tarjeta amazon</td>
+                    <td data-label="Solicitud">10/12/2025</td>
+                    <td data-label="Estado"><span class="validated-tag">Validado</span></td>
+                    <td data-label="Travels canjeados">2.000,00</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tipo de recompensa">Tarjeta regalo</td>
+                    <td data-label="Solicitud">02/11/2025</td>
+                    <td data-label="Estado"><span class="incidence-tag">Rechazado</span></td>
+                    <td data-label="Travels canjeados">800,00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rewards-paginator" id="rewardsPaginator">
+              <span id="rewardsPageInfo">1 de 1</span>
+              <button type="button" class="paginator-btn" id="rewardsPrevBtn" onclick="changeRewardsPage(-1)"
+                aria-label="Página anterior">‹</button>
+              <button type="button" class="paginator-btn" id="rewardsNextBtn" onclick="changeRewardsPage(1)"
+                aria-label="Página siguiente">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-rewards">
+        <i class="pi pi-info-circle"></i>
+        <p><span class="bold">Plazo estimado de entrega:</span> una vez solicitada tu recompensa, la recibirás en un
+          plazo máximo de <span class="bold">7 días</span> naturales</p>
+      </div>
+
+      <!-- Modal de confirmación de canje -->
+      <div class="modal" id="rewardModal">
+        <div class="modal-content">
+          <h2>¿Te gustaría canjear esta recompensa?</h2>
+          <p>Canjearás <span id="modalPoints">1.500</span> travels de tu saldo para obtener <span class="bold"
+              id="modalGross">15,00 €.</span></p>
+          <p class="withholding-info">
+            Se aplicará una retención fiscal de <span class="bold" id="modalWithholding">0,30 €</span> sobre el saldo
+            que vas a canjear.
+            <i class="pi pi-info-circle" style="cursor:pointer;"
+              onclick="event.stopPropagation(); toggleWithholdingTooltip()"></i>
+          </p>
+          <p class="withholding-info">Obtendrás una tarjeta de Amazon por valor de <span class="bold"
+              id="modalNet">14,70 €.</span></p>
+          <div class="c-btn">
+            <button class="btn-add" id="confirmRedeemBtn" onclick="confirmRedemption()">Confirmar</button>
+            <button class="btn-cancel" onclick="closeRewardModal()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tooltip de información de retención fiscal -->
+      <div class="tooltip-backdrop" id="withholdingBackdrop" onclick="closeWithholdingTooltip()"></div>
+      <div class="withholding-tooltip-wrapper" id="withholdingTooltip">
+        <div class="withholding-content">
+          <h3>Información sobre la retención fiscal</h3>
+          <p>Conforme a la normativa vigente del IRPF, la retribución en forma de tarjetas de Amazon está sujeta a
+            impuesto como retribución en especie, por lo que <span class="brand-name">Travelance</span> está obligada a
+            practicar una retención del 2% sobre el importe canjeado. Esta retención se descuenta del saldo canjeado y
+            se ingresa en la Agencia Tributaria.</p>
+          <h3>Condiciones</h3>
+          <ul>
+            <li>Las tarjetas Amazon tributan en el IRPF como retribución en especie, aplicándose una retención del 2%
+              sobre su importe.</li>
+            <li>Se ingresa en la Agencia Tributaria conforme a la normativa vigente, apareciendo en el borrador de la
+              declaración de la renta correspondiente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal de error (saldo insuficiente) -->
+      <div class="modal" id="rewardErrorModal">
+        <div class="modal-content">
+          <h2>Todavía no puedes canjear esta recompensa</h2>
+          <p>Sigue acumulando puntos y muy pronto podrás disfrutarla.</p>
+          <div class="c-btn">
+            <button class="btn-cancel-red" onclick="closeErrorModal()">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- ============ /VISTA REWARDS ============ -->
+
+  <!-- ================= VISTA RESERVAS ================= -->
+  <div id="reservationsView" style="display:none;">
+    <main class="c-all reservations-main">
+      <div class="title-container">
+        <h1 class="title-club">Reservas</h1>
+      </div>
+
+      <div class="c-info-table">
+        <div class="txt-balance">
+          <p class="txt-balance"><span>Saldo disponible:</span> <span id="bookingsPointsDisplay">1.500</span></p>
+          <div class="info-travels">
+            <i class="pi pi-info-circle"></i>
+            <p>Los puntos Travels son válidos durante un año natural desde la fecha de salida.</p>
+          </div>
+        </div>
+
+        <div class="c-filters-add">
+          <div class="c-filters-table">
+            <div class="filter-container">
+              <label for="filterType">Tipo de producto:</label>
+              <select id="filterType" class="style-inputs" onchange="applyBookingFilters()">
+                <option value="all">Todos</option>
+                <option value="booking">Reservas</option>
+                <option value="milestone">Campañas</option>
+              </select>
+            </div>
+            <div class="vertical-divider"></div>
+            <div class="filter-container">
+              <label for="filterStatus">Estado de reserva:</label>
+              <select id="filterStatus" class="style-inputs" onchange="applyBookingFilters()">
+                <option value="">Todos</option>
+                <option value="Canjeado">Canjeado</option>
+                <option value="Validado">Validado</option>
+                <option value="No aplica">No aplica</option>
+                <option value="Pendiente de validación">Pendiente de validación</option>
+                <option value="Pendiente de salida">Pendiente de salida</option>
+                <option value="Cancelado">Cancelado</option>
+              </select>
+            </div>
+          </div>
+          <div class="filters-table">
+            <button class="btn-add" onclick="openBookingFormModal()">Añadir Reserva</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="b-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Localizador</th>
+                <th>Proveedor</th>
+                <th>Producto</th>
+                <th>Alta de reserva</th>
+                <th>Salida</th>
+                <th>Estado de reserva</th>
+                <th>Importe validado</th>
+                <th>Travels</th>
+                <th>Caducidad Travels</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <tr data-type="booking" data-status="Pendiente de validación">
+                <td>BA-2026-001</td>
+                <td data-provider="Balearia"></td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td><span class="in-progress-tag">Pendiente de validación</span></td>
+                <td>--</td>
+                <td>--</td>
+                <td class="expiry-ok">--</td>
+              </tr>
+              <tr data-type="booking" data-status="Pendiente de salida">
+                <td>TP-2026-002</td>
+                <td data-provider="Travelplan"></td>
+                <td>Hotel</td>
+                <td>15/06/2026</td>
+                <td>06/12/2026</td>
+                <td><span class="in-progress-tag">Pendiente de salida</span></td>
+                <td>1.200,00 €</td>
+                <td>300</td>
+                <td class="expiry-ok">--</td>
+              </tr>
+              <tr data-type="booking" data-status="Cancelado">
+                <td>KN-2026-003</td>
+                <td data-provider="Kannak"></td>
+                <td>Hotel</td>
+                <td>12/08/2026</td>
+                <td>01/10/2026</td>
+                <td><span class="incidence-tag">Cancelado</span></td>
+                <td>0,00 €</td>
+                <td>--</td>
+                <td>--</td>
+              </tr>
+              <tr data-type="booking" data-status="Canjeado">
+                <td>AF-2026-004</td>
+                <td data-provider="Ava Flights"></td>
+                <td>Vuelo</td>
+                <td>15/01/2026</td>
+                <td>16/01/2026</td>
+                <td><span class="validated-tag">Canjeado</span></td>
+                <td>2.000,00 €</td>
+                <td>500</td>
+                <td class="expiry-ok">16/01/2027</td>
+              </tr>
+              <tr data-type="booking" data-status="Validado">
+                <td>BA-2026-005</td>
+                <td data-provider="Balearia"></td>
+                <td>Ferry</td>
+                <td>15/01/2026</td>
+                <td>16/01/2026</td>
+                <td><span class="validated-tag">Validado</span></td>
+                <td>2.000,00 €</td>
+                <td>500</td>
+                <td class="expiry-ok">16/01/2027</td>
+              </tr>
+              <tr data-type="booking" data-status="Canjeado">
+                <td>TP-2026-006</td>
+                <td data-provider="Travelplan"></td>
+                <td>TOUR</td>
+                <td>15/01/2026</td>
+                <td>16/01/2026</td>
+                <td><span class="validated-tag">Canjeado</span></td>
+                <td>2.000,00 €</td>
+                <td>500</td>
+                <td class="expiry-ok">16/01/2027</td>
+              </tr>
+              <tr data-type="booking" data-status="No aplica">
+                <td>KN-2026-007</td>
+                <td data-provider="Kannak"></td>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+                <td><span class="neutral-tag">No aplica</span></td>
+                <td>--</td>
+                <td>--</td>
+                <td class="expiry-ok"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rewards-paginator" id="bookingsPaginator">
+          <label for="bookingsPageSize">Filas por página:</label>
+          <select id="bookingsPageSize" onchange="changeBookingsPageSize(this.value)">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+          <span id="bookingsPageInfo">1 de 1</span>
+          <button type="button" class="paginator-btn" id="bookingsPrevBtn" onclick="changeBookingsPage(-1)"
+            aria-label="Página anterior">‹</button>
+          <button type="button" class="paginator-btn" id="bookingsNextBtn" onclick="changeBookingsPage(1)"
+            aria-label="Página siguiente">›</button>
+        </div>
+      </div>
+
+      <!-- Modal: Añadir Nueva Reserva -->
+      <div class="modal" id="bookingFormModal">
+        <div class="modal-content">
+          <h2>Añadir Nueva Reserva</h2>
+          <p>Solo se admitirán reservas realizadas con <span class="high-txt">fecha posterior al 1 de marzo de
+              2025</span></p>
+
+          <form id="bookingForm" novalidate onsubmit="return handleBookingSubmit(event)">
+            <div class="form-group">
+              <label for="bookingProvider">Selecciona el proveedor:</label>
+              <select id="bookingProvider" class="style-inputs">
+                <option value="">Selecciona un proveedor</option>
+                <option value="Balearia">Balearia</option>
+                <option value="Travelplan">Travelplan</option>
+                <option value="Kannak">Kannak</option>
+                <option value="Ava Flights">Ava Flights</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bookingLocatorInput">Añade el localizador de tu reserva:</label>
+              <input class="style-inputs" type="text" id="bookingLocatorInput" placeholder="Escribe el localizador">
+            </div>
+            <div class="c-btn">
+              <button class="btn-add" type="submit">Añadir Reserva</button>
+              <button type="button" class="btn-cancel" onclick="closeBookingFormModal()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ /VISTA RESERVAS ============ -->
+
+  <!-- ================= VISTA CONSULTAS (FAQ) ================= -->
+  <div id="consultasView" style="display:none;">
+    <section class="faq-hero">
+      <div class="faq-hero__inner body-generic">
+        <p class="faq-hero__eyebrow">Ayuda y soporte</p>
+        <h1 class="faq-hero__title">Preguntas frecuentes</h1>
+        <p class="faq-hero__subtitle">Resolvemos tus dudas sobre <span class="brand-name">Travelance</span> Rewards para
+          que puedas aprovechar al máximo el programa.</p>
+      </div>
+    </section>
+
+    <main class="faq-main body-generic">
+      <div class="faq-grid">
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-book faq-card__icon"></i></span>
+            <h2 class="faq-card__title">INTRODUCCIÓN Y ACCESO</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Todo lo que necesitas saber para empezar a utilizar <span
+                  class="brand-name">Travelance</span> Rewards y sacar el máximo partido a tus ventas.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Qué es <span class="brand-name">Travelance</span> Rewards?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p><span class="brand-name">Travelance</span> Rewards es el programa de incentivos dirigido a
+                        agentes de viajes que te permite acumular puntos ("Travels") por tus ventas y canjearlos por
+                        tarjetas regalo de Amazon.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Quién puede participar en <span class="brand-name">Travelance</span> Rewards?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Cualquier agente de viajes que trabaje en una agencia española puede participar en el programa.
+                      </p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo me registro en el programa?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Solo tienes que registrarte con tus datos personales en la plataforma de <span
+                          class="brand-name">Travelance</span> Rewards o iniciar sesión si ya tienes cuenta.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Dónde accedo a mis reservas?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Dentro de la plataforma, en la sección "Reservas", podrás registrar y consultar tu actividad.
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-pencil faq-card__icon"></i></span>
+            <h2 class="faq-card__title">REGISTRO DE VENTAS</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Aprende cómo registrar correctamente tus reservas para empezar a acumular
+                Travels.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo registro una venta?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Accede a la sección "Reservas", selecciona el partner e introduce el localizador de la reserva.
+                        Es importante revisar que el localizador sea correcto, ya que, si se introduce de forma errónea,
+                        los puntos Travels no podrán asignarse correctamente.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Qué tipo de reservas generan puntos Travels?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Todas las ventas realizadas con los partners adheridos a <span
+                          class="brand-name">Travelance</span> Rewards generan puntos, excepto las reservas de grupos.
+                        Puedes consultar los partners disponibles en la página principal del programa.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuántos Travels gano por cada reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Por cada 100€ de reserva se generan 25 Travels. Cada 100 Travels equivalen a 1€, que podrás
+                        canjear por tarjetas regalo de Amazon. Además, en las reservas realizadas con Checkin Hotels,
+                        DWO Hotels, Bakour Hotels &amp; Resorts y Smy Hotels a través de la página de Soltour, obtendrás
+                        el doble de Travels: por cada 100€ de reserva, el agente ganará 50 Travels.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Hay un plazo para registrar una reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Sí. Puedes registrar una reserva desde el momento en que la realizas hasta un máximo de 2 meses
+                        después de la fecha de inicio del viaje.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Puedo registrar reservas de grupo?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>No, las reservas de grupo no están permitidas.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Qué pasa si me equivoco al registrar una reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>No pasa nada. No es posible editar una reserva ya introducida, pero puedes volver a registrarla
+                        correctamente. Solo se validará la que sea correcta.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Qué ocurre si duplico una reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Si duplicas una reserva, se identificará durante la validación y solo se contabilizará una de
+                        ellas.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-check-circle faq-card__icon"></i></span>
+            <h2 class="faq-card__title">VALIDACIÓN Y ESTADO DE RESERVAS</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Consulta cómo se validan tus reservas y cuándo se reflejan tus puntos.
+              </p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo puedo ver el estado de mis reservas?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>En la sección "Reservas" podrás ver el estado de cada una: Pendiente, Validada o Rechazada.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuánto tarda en validarse una reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>El proceso en ocasiones puede tardar varias semanas desde la fecha de emisión o salida del
+                        viaje.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Quién valida las reservas?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Cada proveedor es responsable de validar sus propias reservas. <span
+                          class="brand-name">Travelance</span> no gestiona directamente estos datos.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuándo se asignan los puntos Travels?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Los puntos se asignan una vez efectuada la salida del viaje y tras la validación por parte del
+                        partner.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Por qué no veo mis puntos reflejados todavía?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Porque las reservas deben cumplir dos condiciones: que el viaje ya haya sido disfrutado y que
+                        el partner haya validado la reserva. Hasta entonces, aparecerán como pendientes.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Por qué pueden rechazar una reserva?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Algunos de los motivos más habituales son: registro fuera de plazo (más de 2 meses desde la
+                        salida), reserva cancelada, datos incorrectos o mal introducidos, o producto no válido dentro
+                        del programa.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-gift faq-card__icon"></i></span>
+            <h2 class="faq-card__title">CANJE DE PUNTOS</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Convierte tus Travels en recompensas de forma sencilla.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuántos puntos necesito para canjear una recompensa?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Necesitas un mínimo de 1.000 Travels para solicitar un canje.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo canjeo mis puntos?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Accede a la sección "Rewards", donde podrás consultar tus Travels acumulados y solicitar tu
+                        tarjeta regalo. La recibirás directamente en el correo electrónico asociado a tu cuenta de <span
+                          class="brand-name">Travelance</span> Rewards.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Puedo dividir el saldo disponible?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Podrás canjear la totalidad de los Travels disponibles en tu cuenta en un único canje. No es
+                        posible dividir el saldo entre diferentes tarjetas. Podrás elegir entre canjearlo por una
+                        tarjeta Amazon o por una tarjeta regalo para canjear en más de 50 establecimientos.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-send faq-card__icon"></i></span>
+            <h2 class="faq-card__title">ENTREGA Y USO DE LAS TARJETAS</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Todo lo que necesitas saber sobre los plazos y el uso de tus tarjetas.
+              </p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuánto tarda en llegar mi tarjeta Amazon?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Una vez solicitada, recibirás tu tarjeta Amazon con un código por email en un plazo habitual de
+                        48 a 72 horas, con un plazo máximo de 7 días.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo puedo utilizar mi tarjeta Amazon?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Registra el código recibido en tu cuenta de Amazon, a través de la web o la app, para comprar
+                        cualquier producto disponible en su catálogo.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cuánto tarda en llegar mi tarjeta regalo?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Una vez solicitada la tarjeta regalo, recibirás un código por email en un plazo de 24 a 72
+                        horas, que podrás utilizar para canjear tu saldo en cualquiera de los más de 50 establecimientos
+                        asociados.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Cómo y dónde puedo canjear mi tarjeta regalo?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Deberás introducir el código recibido en Click &amp; Gift para convertirlo en saldo. Después,
+                        podrás distribuir ese saldo entre una o varias de las marcas asociadas, como prefieras.</p>
+                      <p>Recuerda consultar siempre las condiciones de cada marca, ya que pueden ser diferentes: algunas
+                        permiten utilizar la tarjeta regalo online, otras únicamente en establecimientos físicos y otras
+                        ofrecen ambas opciones.</p>
+                      <p>Una vez seleccionada la tarjeta de un proveedor concreto, recibirás el código en un plazo
+                        habitual de 48 a 72 horas, siempre que haya stock. Si no hubiera stock, el plazo máximo de
+                        entrega será de 10 días.</p>
+                      <p class="faq-item__link"><a
+                          href="https://cdn.rewards.lastcalltour.com/production/f55d15ea-0fa1-4180-b401-7d87e59bd7a9.pdf"
+                          target="_blank" rel="noopener noreferrer">→ Ver marcas asociadas</a></p>
+                      <p class="faq-item__link"><a href="#" target="_blank" rel="noopener noreferrer"
+                          onclick="event.preventDefault(); fakeToast('Falta la URL real de la guía de uso de tarjetas regalo')">→
+                          Ver guía de uso de tarjetas regalo</a></p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-calendar faq-card__icon"></i></span>
+            <h2 class="faq-card__title">CADUCIDAD Y CONDICIONES</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Información importante sobre la validez de tus puntos y condiciones del
+                programa.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Caducan los puntos Travels?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Sí. Dispones de 365 días desde la fecha de salida del viaje. Pasado ese plazo, caducarán
+                        automáticamente.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Las tarjetas regalo tienen implicaciones fiscales?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Sí. Las tarjetas Amazon tributan en el IRPF como retribución en especie. Se aplica una
+                        retención del 2%, que se descuenta del importe canjeado conforme a la normativa vigente. ¡No te
+                        tienes que preocupar de nada!</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-users faq-card__icon"></i></span>
+            <h2 class="faq-card__title">COMPATIBILIDAD CON <span class="brand-name">TRAVELANCE</span> CLUB</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Descubre cómo se combinan ambos programas.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Es compatible <span class="brand-name">Travelance</span> Rewards con <span
+                        class="brand-name">Travelance</span> Club?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Sí, ambos programas son totalmente compatibles. <span class="brand-name">Travelance</span> Club
+                        premia a la agencia, mientras que <span class="brand-name">Travelance</span> Rewards premia al
+                        agente. De esta forma, una misma venta puede generar beneficios para la agencia (bonos) y para
+                        el agente (Travels).</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Hay alguna diferencia entre ambos programas?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Sí: <span class="brand-name">Travelance</span> Club está dirigido a agencias independientes,
+                        mientras que <span class="brand-name">Travelance</span> Rewards está abierto a cualquier agente
+                        de viajes en España.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-card__header" type="button" onclick="toggleFaqCategory(this)" aria-expanded="false">
+            <span class="faq-card__icon-wrapper"><i class="pi pi-user faq-card__icon"></i></span>
+            <h2 class="faq-card__title">CUENTA Y PERFIL</h2>
+            <i class="pi pi-chevron-down faq-card__chevron"></i>
+          </button>
+          <div class="faq-card__body">
+            <div class="faq-card__body-inner">
+              <p class="faq-card__description">Gestiona tu cuenta y tu información personal dentro del programa.</p>
+              <ul class="faq-list">
+                <li class="faq-item">
+                  <button class="faq-item__question" type="button" onclick="toggleFaqItem(this)">
+                    <span>¿Qué ocurre con mis Travels si cambio de agencia?</span>
+                    <i class="pi pi-chevron-down faq-item__chevron"></i>
+                  </button>
+                  <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                      <p>Nada. Los Travels están asociados al agente, no a la agencia. Puedes actualizar tu nueva
+                        agencia en tu perfil y seguir acumulando y canjeando puntos con normalidad.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="faq-contact">
+        <div class="faq-contact__text">
+          <h3 class="faq-contact__title">¿No has encontrado tu respuesta?</h3>
+          <p class="faq-contact__desc">Si tu consulta no ha quedado resuelta, puedes ponerte en contacto con nosotros a
+            través del siguiente formulario. Nuestro equipo te responderá a la mayor brevedad posible para ofrecerte la
+            solución que necesitas.</p>
+        </div>
+        <form class="faq-contact__form">
+          <input type="text" class="input-contact" placeholder="Nombre y apellidos *">
+          <input type="email" class="input-contact" placeholder="Correo electrónico *">
+          <input type="tel" class="input-contact" placeholder="Teléfono">
+          <textarea rows="6" class="input-contact input-textarea" placeholder="Comentario *"></textarea>
+          <div class="faq-contact__check">
+            <h3 class="terms">Términos y condiciones</h3>
+            <div class="terms-container">
+              <input type="checkbox" id="faqAcceptPolicies">
+              <label for="faqAcceptPolicies">He leído y acepto la <a class="link-color" href="#">Política de
+                  Privacidad</a></label>
+            </div>
+          </div>
+          <div class="faq-contact__submit">
+            <button type="button" class="btn-send"
+              onclick="event.preventDefault(); this.closest('form').reset(); fakeToast('Formulario enviado correctamente (mock)')">Enviar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <!-- ============ /VISTA CONSULTAS ============ -->
+
+  <!-- ================= VISTA PERFIL DE USUARIO ================= -->
+  <div id="profileView" style="display:none;">
+    <div class="c-profile">
+      <div class="profile-header">
+        <div class="avatar-wrap">
+          <div class="avatar-ring" id="avatarRing" style="--pct:100;">
+            <div class="avatar-inner"><i class="pi pi-user"></i></div>
+          </div>
+        </div>
+        <div class="header-text">
+          <h1>Perfil del usuario</h1>
+          <div class="header-meta">
+            Completa tus datos para disfrutar de todas las ventajas de <span class="brand-name">Travelance</span>
+            Rewards —
+            <strong id="completionText">100%</strong> completado
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-layout">
+        <nav class="side-nav">
+          <a href="#sec-personal" onclick="scrollToProfileSection(event, 'sec-personal')"><i class="pi pi-id-card"></i>
+            Información personal</a>
+          <a href="#sec-contacto" onclick="scrollToProfileSection(event, 'sec-contacto')"><i class="pi pi-phone"></i>
+            Información de contacto</a>
+          <a href="#sec-adicional" onclick="scrollToProfileSection(event, 'sec-adicional')"><i
+              class="pi pi-briefcase"></i> Datos adicionales</a>
+          <div class="side-progress">
+            <div class="side-progress-label"><span>Progreso</span><b id="sideProgressText">100%</b></div>
+            <div class="side-progress-bar">
+              <div class="side-progress-fill" id="sideProgressFill" style="width:100%;"></div>
+            </div>
+          </div>
+        </nav>
+
+        <form class="main-content" id="profileForm" novalidate onsubmit="return handleProfileSubmit(event)">
+          <section class="card" id="sec-personal">
+            <div class="profile-card-header">
+              <div class="card-icon"><i class="pi pi-id-card"></i></div>
+              <div>
+                <h2>Información personal</h2>
+                <p>Tus datos básicos de identificación</p>
+              </div>
+            </div>
+
+            <div class="g-inputs">
+              <div class="ma-field full-width"><label>Nombre</label><input type="text" class="profile-required"
+                  value="Elena" oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Primer Apellido</label><input type="text" class="profile-required"
+                  value="Rivilla" oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Segundo Apellido</label><input type="text" value=""></div>
+            </div>
+
+            <div class="g-inputs">
+              <div class="ma-field full-width"><label>País</label><input type="text" class="profile-required"
+                  value="España" oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Provincia de residencia</label><input type="text"
+                  class="profile-required" value="Islas Baleares" oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Ciudad</label><input type="text" value=""></div>
+            </div>
+
+            <div class="g-inputs half-width">
+              <div class="ma-field full-width"><label>Código Postal</label><input type="text" value=""></div>
+            </div>
+
+            <div class="g-inputs">
+              <div class="ma-field full-width"><label>DNI/NIF</label><input type="text" class="profile-required"
+                  value="98745612Z" oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Fecha de Nacimiento</label><input type="date"
+                  class="profile-required" value="1991-03-01" oninput="updateProfileCompletion()"></div>
+            </div>
+
+            <div class="c-gender">
+              <label class="gender-label">Género</label>
+              <div class="pill-group" role="radiogroup">
+                <input type="radio" id="gender-h" name="gender" value="H">
+                <label for="gender-h">Masculino</label>
+                <input type="radio" id="gender-m" name="gender" value="M" checked>
+                <label for="gender-m">Femenino</label>
+                <input type="radio" id="gender-otro" name="gender" value="otro">
+                <label for="gender-otro">Otro</label>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="sec-contacto">
+            <div class="profile-card-header">
+              <div class="card-icon"><i class="pi pi-phone"></i></div>
+              <div>
+                <h2>Información de contacto</h2>
+                <p>Cómo nos ponemos en contacto contigo</p>
+              </div>
+            </div>
+            <div class="g-inputs">
+              <div class="ma-field full-width"><label>Correo electrónico</label><input type="email"
+                  class="profile-required" value="elena.rivilla@soltour.com" readonly
+                  oninput="updateProfileCompletion()"></div>
+              <div class="ma-field full-width"><label>Teléfono Móvil</label><input type="tel" class="profile-required"
+                  value="123123456" oninput="updateProfileCompletion()"></div>
+            </div>
+          </section>
+
+          <section class="card" id="sec-adicional">
+            <div class="profile-card-header">
+              <div class="card-icon"><i class="pi pi-briefcase"></i></div>
+              <div>
+                <h2>Datos adicionales</h2>
+                <p>Vinculación con tu punto de venta</p>
+              </div>
+            </div>
+            <div class="g-inputs">
+              <div class="ma-field w-agency"><label>Agencia</label><input type="text" class="profile-required"
+                  value="AGENCIAS PENDIENTES DE DEFINIR" oninput="updateProfileCompletion()"></div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <span class="msg" id="profileMsg"><i class="pi pi-exclamation-triangle"></i> Rellena los campos obligatorios
+              para guardar</span>
+            <button type="submit" class="btn-add" id="profileSaveBtn">
+              <p>Guardar datos</p>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- ============ /VISTA PERFIL DE USUARIO ============ -->
+
+  <footer class="c-footer">
+    <div class="c-footer-items">
+      <div class="logo-travelance">
+        <span id="footerLogoContent"><span class="footer-logo-fallback">TRAVELANCE</span></span>
+      </div>
+      <div class="web-map-travelance">
+        <!-- Estado invitado -->
+        <ul class="c-header__nav-primary-list container" id="footerNavGuest">
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="faqs"
+              onclick="showView('consultas'); return false;">Preguntas frecuentes</a></li>
+        </ul>
+        <!-- Estado logueado -->
+        <ul class="c-header__nav-primary-list container" id="footerNavLogged" style="display:none;">
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="inicio"
+              onclick="showView('home'); return false;">Inicio</a></li>
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="recompensas"
+              onclick="showView('rewards'); return false;">Recompensas</a></li>
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="reservas"
+              onclick="showView('reservations'); return false;">Reservas</a></li>
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="perfil"
+              onclick="showView('profile'); return false;">Perfil del Usuario</a></li>
+          <li class="c-header__nav-primary-item"><a class="link-web-map" href="#" title="faqs"
+              onclick="showView('consultas'); return false;">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="legal-pages">
+        <div class="legal">
+          <ul>
+            <li><a href="https://www.travelance.club/aviso-legal" target="_blank" class="c-link">Aviso legal</a></li>
+            <li><a href="https://www.travelance.club/politica-privacidad-travelance-rewards" target="_blank"
+                class="c-link">Política de Privacidad</a></li>
+            <li><a href="https://www.travelance.club/politica-de-cookies-2" target="_blank" class="c-link">Política de
+                Cookies</a></li>
+          </ul>
+        </div>
+        <div class="rrss-travelance">
+          <a href="https://www.youtube.com/channel/UC5AqGokoTyBat38ghNNaUpw" target="_blank">
+            <div class="link-rrss">
+              <svg class="yt-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                <path
+                  d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zm-317.5 213.5V175.2l142.7 81.2-142.7 81.2z" />
+              </svg>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/company/travelance-partners" target="_blank">
+            <div class="link-rrss">
+              <svg class="linkedin-travelance" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <path
+                  d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p id="copyrightGuest">© <span id="footerYear"></span> <span class="brand-name">Travelance</span> Rewards</p>
+        <p id="copyrightLogged" style="display:none;">© <span id="footerYearLogged"></span> <span
+            class="brand-name">Travelance</span> Rewards</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= TOAST FALSO ================= -->
+  <div class="fake-toast" id="fakeToast"></div>
+
+  <!-- ================= PANEL DE EDICIÓN ================= -->
+  <div class="mock-toolbar" id="mockToolbar">
+    <button class="mock-toggle-btn" id="toggleBtn" onclick="requestEditAccess()"
+      title="Personalizar (Ctrl+Shift+P)">✏️</button>
+  </div>
+
+  <!-- ================= CONTROL DE ACCESO A LA EDICIÓN ================= -->
+  <div class="modal" id="passwordModal">
+    <div class="modal-content" style="max-width:380px;">
+      <!-- Primera vez: crear contraseña -->
+      <div id="passwordSetupView">
+        <h2>Protege la edición</h2>
+        <p>Nadie ha puesto todavía una contraseña para editar esta página. Crea una — la necesitarás (y cualquiera que
+          quiera editar) a partir de ahora.</p>
+        <div style="margin-top:1rem; text-align:left;">
+          <div class="ma-field">
+            <label>Nueva contraseña</label>
+            <input type="password" id="newPasswordInput" autocomplete="new-password"
+              onkeydown="if(event.key==='Enter'){handlePasswordSetup(event);}">
+          </div>
+          <div class="ma-field">
+            <label>Repite la contraseña</label>
+            <input type="password" id="newPasswordConfirmInput" autocomplete="new-password"
+              onkeydown="if(event.key==='Enter'){handlePasswordSetup(event);}">
+          </div>
+          <div class="c-btn">
+            <button type="button" class="btn-add" onclick="handlePasswordSetup(event)">Crear y entrar</button>
+            <button type="button" class="btn-cancel" onclick="closePasswordModal()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <!-- Ya hay contraseña: pedirla -->
+      <div id="passwordVerifyView" style="display:none;">
+        <h2>Acceso protegido</h2>
+        <p>Introduce la contraseña para poder editar la personalización de esta página.</p>
+        <div style="margin-top:1rem; text-align:left;">
+          <div class="ma-field">
+            <label>Contraseña</label>
+            <input type="password" id="verifyPasswordInput" autocomplete="current-password"
+              onkeydown="if(event.key==='Enter'){handlePasswordVerify(event);}">
+          </div>
+          <p class="error-text" id="passwordError" style="display:none;">Contraseña incorrecta. Inténtalo de nuevo.</p>
+          <div class="c-btn">
+            <button type="button" class="btn-add" onclick="handlePasswordVerify(event)">Entrar</button>
+            <button type="button" class="btn-cancel" onclick="closePasswordModal()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-panel" id="editPanel">
+    <h3>Personalización del partner</h3>
+    <p style="font-size:0.7rem;color:#999;margin:-10px 0 4px 0;line-height:1.4;">Los cambios se guardan automáticamente
+      y los verá cualquiera que abra este enlace.</p>
+    <p style="margin:0 0 16px 0;"><a href="#" onclick="event.preventDefault(); startPasswordChange();"
+        style="font-size:0.72rem;color:var(--color-primary-club);">Cambiar contraseña de edición</a></p>
+    <button class="edit-panel-close" onclick="togglePanel()" title="Cerrar">✕</button>
+    <div class="edit-field">
+      <label>Nombre del partner</label>
+      <input type="text" id="partnerNameInput" placeholder="Ej. Viajes Ejemplo" oninput="updatePartnerName(this.value)">
+    </div>
+    <div class="edit-field">
+      <label>Color primario</label>
+      <div class="color-field-row">
+        <input type="color" id="primaryColorInput" value="#0F6E6A" oninput="syncColorFromPicker('primary', this.value)">
+        <input type="text" id="primaryColorHex" class="hex-input" value="#0F6E6A" maxlength="7"
+          oninput="syncColorFromHex('primary', this.value)">
+      </div>
+    </div>
+    <div class="edit-field">
+      <label>Color secundario (hover)</label>
+      <div class="color-field-row">
+        <input type="color" id="secondaryColorInput" value="#0B5652"
+          oninput="syncColorFromPicker('secondary', this.value)">
+        <input type="text" id="secondaryColorHex" class="hex-input" value="#0B5652" maxlength="7"
+          oninput="syncColorFromHex('secondary', this.value)">
+      </div>
+    </div>
+    <div class="edit-field">
+      <label>Color de fondo del footer</label>
+      <div class="color-field-row">
+        <input type="color" id="footerColorInput" value="#123832" oninput="syncColorFromPicker('footer', this.value)">
+        <input type="text" id="footerColorHex" class="hex-input" value="#123832" maxlength="7"
+          oninput="syncColorFromHex('footer', this.value)">
+      </div>
+      <div class="hint">Independiente del color primario</div>
+    </div>
+    <div class="edit-field">
+      <label>Logo header (URL o código SVG)</label>
+      <input type="text" id="logoUrlInput" placeholder="https://... o pega el código <svg>"
+        oninput="updateLogo(this.value)">
+      <div class="hint">Admite URL de imagen (png, jpg, svg, webp) o pegar el código SVG completo</div>
+      <div class="upload-divider">o</div>
+      <label class="upload-btn" for="logoFileInput">📁 Subir archivo de logo</label>
+      <input type="file" id="logoFileInput" accept="image/*,.svg" style="display:none"
+        onchange="handleLogoFile(this.files[0])">
+      <div class="hint" id="logoFileName"></div>
+    </div>
+    <div class="edit-field">
+      <label>Logo footer (versión negativo/blanco)</label>
+      <input type="text" id="footerLogoUrlInput" placeholder="https://... o pega el código <svg>"
+        oninput="updateFooterLogo(this.value)">
+      <div class="hint">Suele ser una versión distinta del logo (blanca/negativa) — campo independiente del logo del
+        header</div>
+      <div class="upload-divider">o</div>
+      <label class="upload-btn" for="footerLogoFileInput">📁 Subir archivo de logo footer</label>
+      <input type="file" id="footerLogoFileInput" accept="image/*,.svg" style="display:none"
+        onchange="handleFooterLogoFile(this.files[0])">
+      <div class="hint" id="footerLogoFileName"></div>
+    </div>
+    <div class="edit-field">
+      <label>Banner promocional</label>
+      <input type="text" id="bannerUrlInput" placeholder="https://..." oninput="updateBanner(this.value)">
+      <div class="hint">Se aplica al primer slide del carrusel</div>
+      <div class="upload-divider">o</div>
+      <label class="upload-btn" for="bannerFileInput">📁 Subir archivo de banner</label>
+      <input type="file" id="bannerFileInput" accept="image/*" style="display:none"
+        onchange="handleBannerFile(this.files[0])">
+      <div class="hint" id="bannerFileName"></div>
+    </div>
+    <div class="edit-field">
+      <label>Fondo de la pantalla de login</label>
+      <input type="text" id="loginBgUrlInput" placeholder="https://..." oninput="updateLoginBg(this.value)">
+      <div class="hint">Imagen a pantalla completa detrás del recuadro de login</div>
+      <div class="upload-divider">o</div>
+      <label class="upload-btn" for="loginBgFileInput">📁 Subir archivo de fondo</label>
+      <input type="file" id="loginBgFileInput" accept="image/*" style="display:none"
+        onchange="handleLoginBgFile(this.files[0])">
+      <div class="hint" id="loginBgFileName"></div>
+    </div>
+    <button class="edit-reset" onclick="resetDefaults()">Restablecer valores</button>
+  </div>
+
+  <script src="script.js" defer></script>
+
+</body>
+
+</html>
